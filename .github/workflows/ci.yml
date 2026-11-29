@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint (includes eslint-plugin-security = SAST)
+        run: npm run lint
+      - name: Unit and contract tests (T1–T11)
+        run: npm test
+      - name: Dependency audit (SCA)
+        run: npm audit --audit-level=high
