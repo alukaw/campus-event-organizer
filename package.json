@@ -1,0 +1,21 @@
+{
+  "name": "campus-event-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assignment 06: register a student for a fictional campus event (code-based version).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "lint": "eslint .",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-security": "^4.2.1",
+    "globals": "^17.14.0"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <title>Campus Event Organizer – Register for an event</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Campus Event Organizer</h1>
+        <p class="note">Fictional demo data. Nothing is saved; registrations live only in this page.</p>
+      </header>
+
+      <section aria-labelledby="register-title" class="card">
+        <h2 id="register-title">Register for an event</h2>
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="student-id">Student ID</label>
+            <input id="student-id" name="studentId" type="text" placeholder="S1004" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="event-id">Event</label>
+            <select id="event-id" name="eventId">
+              <option value="">Choose an event</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="guests">Guests (0–2)</label>
+            <input id="guests" name="guests" type="number" min="0" max="2" step="1" value="0" />
+          </div>
+          <div class="actions">
+            <button type="submit" id="submit">Register</button>
+            <button type="button" id="reset-data" class="secondary">Reset sample data</button>
+          </div>
+        </form>
+        <p id="result" role="status" aria-live="polite" data-status="info">Fill in the form and press Register.</p>
+      </section>
+
+      <section aria-labelledby="events-title" class="card">
+        <h2 id="events-title">Events</h2>
+        <table>
+          <thead>
+            <tr><th>Event</th><th>Capacity</th><th>Seats left</th><th>Status</th></tr>
+          </thead>
+          <tbody id="events-body"></tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="registrations-title" class="card">
+        <h2 id="registrations-title">Registrations</h2>
+        <table>
+          <thead>
+            <tr><th>Student ID</th><th>Event</th><th>Seats</th></tr>
+          </thead>
+          <tbody id="registrations-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
