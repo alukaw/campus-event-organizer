@@ -1,0 +1,4 @@
+F4 check on https://alukaw.github.io/campus-event-organizer/ (Chrome, own site only, 29 Nov 2026 ~19:40):
+status 200 | CSP header absent | X-Frame-Options absent | X-Content-Type-Options absent | HSTS present
+inline script injected with document.createElement('script'): executed = false; violation = script-src-elem
+=> the meta-tag CSP is enforced for scripts; frame-ancestors / reporting cannot be set by a meta tag.

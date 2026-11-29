@@ -1,0 +1,10 @@
+not ok 12 - F3: an event ID with spaces is not silently accepted
+not ok 34 - F2: rejects guests null (no Number() coercion)
+not ok 35 - F2: rejects guests true (no Number() coercion)
+not ok 36 - F2: rejects guests "0b10" (no Number() coercion)
+not ok 37 - F2: rejects guests "1e0" (no Number() coercion)
+not ok 38 - F2: rejects guests "0x2" (no Number() coercion)
+not ok 39 - F2: rejects guests "2.0" (no Number() coercion)
+# tests 52
+# pass 45
+# fail 7

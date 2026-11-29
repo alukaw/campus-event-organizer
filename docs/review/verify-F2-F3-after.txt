@@ -1,0 +1,10 @@
+F2 guests coercion (contract: whole number 0-2):
+  guests=null    -> INVALID_GUESTS
+  guests=true    -> INVALID_GUESTS
+  guests=" 2 "   -> ACCEPTED as 2
+  guests="0b10"  -> INVALID_GUESTS
+  guests="1e0"   -> INVALID_GUESTS
+  guests="0x2"   -> INVALID_GUESTS
+  guests="2.0"   -> INVALID_GUESTS
+F3 eventId trimming:
+  eventId=" EV-01 " -> EVENT_NOT_FOUND

@@ -1,0 +1,11 @@
+Reproduction of review findings F1, F5, F6 (29 Nov 2026), on a temporary copy of commit 47d0c5a.
+
+F1/F6 mutation: src/app.js submit listener changed to 'submit-disabled' (form does nothing)
+  npm test            -> 43/43 pass, exit 0      (CI would stay green)
+  npm run lint        -> exit 0
+  e2e UI suite        -> 0/11 passed, exit 1     (only the browser suite sees it, but CI does not run it)
+
+F5 mutation: uncaught Error thrown after rendering (visible text unchanged)
+  e2e UI suite        -> 11/11 passed, console errors: 10, exit 0   (errors recorded but ignored)
+
+After the fix (new e2e script on the same F5 mutation): console errors -> run FAILS (exit 1), as intended.

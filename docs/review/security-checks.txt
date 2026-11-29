@@ -1,0 +1,23 @@
+== SAST: ESLint 10 + eslint-plugin-security (recommended) + no innerHTML/eval rules ==
+0 problems
+
+== SAST: dangerous sinks in src/ (grep) ==
+src/app.js:2:// Only textContent is used for dynamic values (no innerHTML).
+
+== Secrets scan (grep for key/token/password patterns, whole repo except node_modules) ==
+docs/review/bolt-review-raw.md:6:- Token use: 252K → 160K monthly tokens remaining (≈ 92K tokens).
+
+== SCA: npm audit (all deps) ==
+found 0 vulnerabilities
+runtime dependencies: 0
+dev dependencies (direct): 4
+installed packages (all levels): 83
+
+== Shipped files (what GitHub Pages serves from the app) ==
+index.html
+src/app.js
+src/data.js
+src/messages.js
+src/registration.js
+src/validation.js
+styles.css
