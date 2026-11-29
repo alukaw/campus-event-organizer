@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -25,3 +25,29 @@ jobs:
         run: npm test
       - name: Dependency audit (SCA)
         run: npm audit --audit-level=high
+
+  # Review fix F1/F6: run the common test suite through the real UI in Chrome.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.63.0
+      - name: Serve the static site
+        run: |
+          python3 -m http.server 8080 &
+          sleep 1
+      - name: UI contract tests T1–T11 in Chrome (fails on console errors)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: python3 e2e/ui_contract_test.py http://localhost:8080/
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: e2e-screenshots
+          path: e2e/output/
+          retention-days: 14
