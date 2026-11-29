@@ -5,12 +5,14 @@ Default base_url: http://localhost:8080/ (start it with `npm start`).
 Writes screenshots and results.json to e2e/output/.
 """
 import json
+import os
 import pathlib
 import sys
 
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8080/"
+CHROME = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
 OUT = pathlib.Path(__file__).parent / "output"
 OUT.mkdir(exist_ok=True)
 
@@ -37,7 +39,7 @@ def table(page, body_id):
 def main():
     results = []
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        browser = p.chromium.launch(executable_path=CHROME)
         page = browser.new_page(viewport={"width": 900, "height": 1000})
         console_errors = []
         page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
@@ -62,6 +64,16 @@ def main():
         results.append({"test": "T11", "expected": "5 rows and 0 left before reset; 3 rows and 3 left after",
                         "observed": f"{len(regs)} rows, {events[0][2]} left; after reset {len(regs_after)} rows, {events_after[0][2]} left",
                         "pass": before_reset_ok and len(regs_after) == 3 and events_after[0][2] == "3"})
+        # Regression check for review finding F2 (not part of the common suite T1-T11)
+        page.fill("#student-id", "S1007")
+        page.select_option("#event-id", "EV-01")
+        page.fill("#guests", "1e0")
+        page.click("#submit")
+        observed = page.text_content("#result")
+        expected = "Invalid input: guests must be a whole number from 0 to 2."
+        results.append({"test": "R-F2 (guests 1e0)", "expected": expected, "observed": observed,
+                        "pass": observed == expected})
+        page.click("#reset-data")
         # narrow screen check
         page.set_viewport_size({"width": 375, "height": 800})
         page.screenshot(path=str(OUT / "mobile-375.png"), full_page=True)
@@ -70,7 +82,10 @@ def main():
     for r in results:
         print(("PASS" if r["pass"] else "FAIL"), r["test"], "|", r["observed"])
     print(f"{sum(r['pass'] for r in results)}/{len(results)} passed; console errors: {len(console_errors)}")
-    return 0 if all(r["pass"] for r in results) else 1
+    for err in console_errors:
+        print("CONSOLE ERROR:", err)
+    # Review fix F5: any console error or uncaught exception fails the run.
+    return 0 if all(r["pass"] for r in results) and not console_errors else 1
 
 
 if __name__ == "__main__":
