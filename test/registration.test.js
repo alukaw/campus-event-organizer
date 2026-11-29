@@ -87,3 +87,9 @@ test('frozen sample data cannot be changed by mistake', () => {
     INITIAL_REGISTRATIONS.push({});
   }, TypeError);
 });
+
+// Review finding F3: the event ID must match exactly (the select sends exact values).
+test('F3: an event ID with spaces is not silently accepted', () => {
+  const { result } = register(createInitialState(), { studentId: 'S1004', eventId: ' EV-01 ', guests: '0' });
+  assert.equal(result.code, 'EVENT_NOT_FOUND');
+});

@@ -34,3 +34,17 @@ for (const bad of ['', '-1', '3', '1.5', 'abc', 'NaN']) {
 test('student ID is checked before guests', () => {
   assert.equal(validateRequest({ studentId: 'bad', eventId: 'EV-01', guests: '9' }).code, 'INVALID_STUDENT_ID');
 });
+
+// Review finding F2: guests must be a whole number written as digits (no coercion).
+for (const bad of [null, true, '0b10', '1e0', '0x2', '2.0', 1.5]) {
+  test(`F2: rejects guests ${JSON.stringify(bad)} (no Number() coercion)`, () => {
+    assert.deepEqual(validateRequest({ studentId: 'S1004', eventId: 'EV-01', guests: bad }), {
+      ok: false,
+      code: 'INVALID_GUESTS',
+    });
+  });
+}
+
+test('F2: spaces around a valid guests value are allowed, like for the student ID', () => {
+  assert.equal(validateRequest({ studentId: 'S1004', eventId: 'EV-01', guests: ' 2 ' }).value.guests, 2);
+});
