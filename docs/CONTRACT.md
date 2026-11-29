@@ -1,5 +1,7 @@
 # Feature contract – "Register for an event" (shared by both implementations)
 
+> Change log: v1.1 (29 Nov 2026, after the agentic review) – the inputs table now states the exact guests format (finding F2) and that the event ID is matched exactly (finding F3). The rules, messages and test cases did not change.
+
 Application: **Campus Event Organizer** (fictional). Written before either implementation and used unchanged by the code-based and the low-code version.
 
 ## User, problem, feature and scope
@@ -28,8 +30,8 @@ Application: **Campus Event Organizer** (fictional). Written before either imple
 | Input | Type | Rule |
 |---|---|---|
 | `studentId` | text | trimmed, upper-cased, must match `^S\d{4}$` |
-| `eventId` | choice | one of EV-01, EV-02, EV-03 (empty = not chosen) |
-| `guests` | number | whole number 0–2; seats needed = 1 + guests |
+| `eventId` | choice | exactly one of EV-01, EV-02, EV-03 (empty or anything else = not chosen; no trimming) |
+| `guests` | number | whole number 0–2 written with digits only (spaces around it are removed; `1e0`, `2.0`, `0x2`, empty are invalid); seats needed = 1 + guests |
 
 ## Outputs
 
