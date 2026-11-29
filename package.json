@@ -5,7 +5,7 @@
   "description": "Assignment 06: register a student for a fictional campus event (code-based version).",
   "type": "module",
   "scripts": {
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test --test-reporter=spec \"test/*.test.js\"",
     "lint": "eslint .",
     "start": "python3 -m http.server 8080"
   },

@@ -32,4 +32,16 @@ npm start         # serves the folder at http://localhost:8080
 
 ES modules do not load from `file://`, so open the app through a local server (`npm start`) or through the GitHub Pages demo.
 
-CI (GitHub Actions, `.github/workflows/ci.yml`) runs `npm ci`, lint, tests and `npm audit --audit-level=high` on every push.
+Browser test of T1–T11 through the real UI (needs Python + Playwright and Chrome):
+
+```bash
+pip install playwright==1.63.0
+npm start &                       # in another terminal
+python3 e2e/ui_contract_test.py http://localhost:8080/
+```
+
+CI (GitHub Actions, `.github/workflows/ci.yml`) has two jobs on every push: **test** (`npm ci`, lint with security rules, unit + contract tests, `npm audit --audit-level=high`) and **e2e** (the browser suite in Chrome; any console error fails the run).
+
+Live demo: https://alukaw.github.io/campus-event-organizer/
+
+Review and security evidence: [`docs/review/`](docs/review/).
