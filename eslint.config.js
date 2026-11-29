@@ -20,6 +20,18 @@ export default [
     },
   },
   {
+    // Appsmith JS object (low-code version): same SAST rules, Appsmith runtime globals
+    files: ['lowcode/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: 'module',
+      globals: {
+        appsmith: 'readonly', storeValue: 'readonly', resetWidget: 'readonly',
+        StudentIdInput: 'readonly', EventSelect: 'readonly', GuestsInput: 'readonly',
+      },
+    },
+  },
+  {
     files: ['test/**/*.js', 'eslint.config.js', 'docs/**/*.mjs'],
     languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: globals.node },
   },
